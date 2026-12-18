@@ -1,9 +1,9 @@
 {
   "about": "Fingerprints of the sources behind nitrogen.html, written by scripts/nitrogen/check_sources.py. Update 'manual' by hand after looking at those sources.",
-  "written_on": "2026-10-07",
+  "written_on": "2026-12-18",
   "sources": {
     "cbs_livestock": {
-      "modified": "2026-03-30T02:00:00",
+      "modified": "2026-11-23T02:00:00",
       "period": "2000-2025"
     },
     "rivm_gdn": {

@@ -49,7 +49,15 @@ def fetch_rows() -> list[dict]:
     )
 
 
-def build_output(rows: list[dict], table_info: dict) -> dict:
+def provisional_years(periods: list[dict]) -> list[int]:
+    """Years that CBS marks as not yet definitive (Status "Voorlopig" in the Perioden dimension)."""
+    return sorted(
+        int(p["Key"][:4]) for p in periods
+        if p.get("Key", "")[:4].isdigit() and p.get("Status") and p["Status"] != "Definitief"
+    )
+
+
+def build_output(rows: list[dict], table_info: dict, provisional: list[int] | None = None) -> dict:
     """Reshape CBS rows into one year-aligned series per region and indicator."""
     names = {
         config.MUNICIPALITY_KEY.strip(): config.MUNICIPALITY_NAME,
@@ -101,6 +109,8 @@ def build_output(rows: list[dict], table_info: dict) -> dict:
             for column, meta in config.CBS_INDICATORS.items()
         },
         "years": years,
+        # Provisional figures are rounded and revised when CBS publishes the definitive ones (in March).
+        "provisional_years": [year for year in (provisional or []) if year in years],
         "regions": regions,
         "municipality_share_of_province_pct": share,
     }
@@ -113,7 +123,8 @@ def main() -> None:
     if not rows:
         sys.exit("CBS returned no rows. Check the region keys in config.py.")
 
-    output = build_output(rows, table_info)
+    periods = get_all(f"{config.CBS_BASE_URL}/Perioden")
+    output = build_output(rows, table_info, provisional_years(periods))
     config.PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
     target = config.PROCESSED_DIR / "livestock_trend.json"
     target.write_text(json.dumps(output, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -122,6 +133,8 @@ def main() -> None:
     nijkerk = output["regions"][config.MUNICIPALITY_KEY.strip()]["values"]
     first, last = output["years"][0], output["years"][-1]
     print(f"Wrote {target.relative_to(config.REPO_ROOT)} ({first}-{last})")
+    if output["provisional_years"]:
+        print(f"  provisional: {', '.join(map(str, output['provisional_years']))}")
     for indicator, series in nijkerk.items():
         print(f"  {indicator:16} {first}: {series[0]}   {last}: {series[-1]}")
 

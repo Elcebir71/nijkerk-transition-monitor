@@ -164,6 +164,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tick{font:400 10.5px "IBM Plex Sans",system-ui,sans-serif;fill:var(--muted);font-variant-numeric:tabular-nums}
 .line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .line.s1{stroke:var(--series-1)} .line.s2{stroke:var(--series-2)} .line.ctx{stroke:var(--muted)}
+.line.prov{stroke-dasharray:3 4}
 .dot.s1{fill:var(--series-1)} .dot.s2{fill:var(--series-2)} .dot.ctx{fill:var(--muted)}
 .yeartick{stroke:var(--axis);stroke-width:1}
 .dot{stroke:var(--panel);stroke-width:2}
@@ -385,6 +386,7 @@ code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.85em}
     <ul class="notes" style="margin-top:14px">
       <li><strong>Dit zijn dieraantallen, geen emissies.</strong> De uitstoot per dier verschilt sterk per diersoort en stalsysteem; vergelijk diersoorten daarom niet op aantal.</li>
       <li><strong>Kippen:</strong> de telling is een momentopname op één dag. Door leegstand tussen rondes schommelt het aantal sterk; lees alleen de lange termijn.</li>
+      <li id="ls-prov-note" hidden></li>
       <li><strong>Melkkoeien:</strong> in 2016 en 2019 maakt het aantal in Nijkerk een sprong die in Gelderland veel kleiner is. De oorzaak is niet uit deze cijfers af te leiden.</li>
     </ul>
     <details>
@@ -830,7 +832,17 @@ code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.85em}
   var pKey = regionKeys.filter(function (k) { return k !== mKey; })[0];
   var M = L.regions[mKey], PR = L.regions[pKey], SHARE = L.municipality_share_of_province_pct || {};
   var lastI = years.length - 1;
+  // Years CBS has not made definitive yet: drawn dashed and labelled "voorlopig".
+  var PROV = L.provisional_years || [];
+  var firstProvI = PROV.length ? years.indexOf(PROV[0]) : -1;
+  function yearLabel(y) { return PROV.indexOf(y) >= 0 ? y + ' (voorlopig)' : String(y); }
   $('#ls-period').textContent = years[0] + '–' + years[lastI];
+  if (PROV.length) {
+    var provNote = $('#ls-prov-note');
+    provNote.appendChild(h('strong', null, 'Voorlopig: ' + PROV.join(', ') + '.'));
+    provNote.appendChild(document.createTextNode(' Het CBS publiceert eerst voorlopige, afgeronde cijfers en vervangt die in maart van het jaar erna door definitieve. In de grafieken is dat jaar gestippeld.'));
+    provNote.hidden = false;
+  }
 
   var VIEWS = [
     { id: 'count', label: 'Aantal' },
@@ -882,11 +894,11 @@ code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.85em}
     var now = h('div', 'now');
     var main = series[series.length - 1];
     if (view === 'index') {
-      now.appendChild(document.createTextNode(years[lastI] + ': ' + M.name + ' '));
+      now.appendChild(document.createTextNode(yearLabel(years[lastI]) + ': ' + M.name + ' '));
       now.appendChild(h('b', null, fmtVal(main.values[lastI], view)));
       now.appendChild(document.createTextNode(', ' + PR.name + ' ' + fmtVal(series[0].values[lastI], view)));
     } else {
-      now.appendChild(document.createTextNode(years[lastI] + ': '));
+      now.appendChild(document.createTextNode(yearLabel(years[lastI]) + ': '));
       now.appendChild(h('b', null, fmtVal(main.values[lastI], view)));
       now.appendChild(document.createTextNode(view === 'count' ? ' ' + meta.unit : ' van ' + PR.name));
     }
@@ -915,12 +927,16 @@ code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.85em}
       svg.appendChild(g);
     });
     series.forEach(function (sr) {
-      var d = '', pen = false;
+      // Solid up to the last definitive year, dashed from there into the provisional years.
+      var d = '', dp = '', pen = false, penP = false, cut = firstProvI > 0 ? firstProvI - 1 : -1;
       sr.values.forEach(function (val, i) {
-        if (val === null || val === undefined) { pen = false; return; }
-        d += (pen ? 'L' : 'M') + xOf(i).toFixed(1) + ',' + yOf(val).toFixed(1); pen = true;
+        if (val === null || val === undefined) { pen = false; penP = false; return; }
+        var pt = xOf(i).toFixed(1) + ',' + yOf(val).toFixed(1);
+        if (cut < 0 || i <= cut) { d += (pen ? 'L' : 'M') + pt; pen = true; }
+        if (cut >= 0 && i >= cut) { dp += (penP ? 'L' : 'M') + pt; penP = true; }
       });
       svg.appendChild(s('path', { d: d, 'class': 'line ' + sr.cls }));
+      if (dp) svg.appendChild(s('path', { d: dp, 'class': 'line prov ' + sr.cls }));
     });
     var endV = main.values[lastI];
     if (endV !== null && endV !== undefined) {
@@ -943,7 +959,7 @@ code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.85em}
         dots[k].setAttribute('cx', xOf(i)); dots[k].setAttribute('cy', yOf(val)); dots[k].setAttribute('visibility', 'visible');
       });
       showTip(cx, cy, function (elx) {
-        elx.appendChild(h('div', 't', meta.label_nl + ', ' + years[i]));
+        elx.appendChild(h('div', 't', meta.label_nl + ', ' + yearLabel(years[i])));
         series.slice().reverse().forEach(function (sr) { tipRow(elx, 'lk' + (sr.cls === 'ctx' ? ' ctx' : ''), fmtVal(sr.values[i], view), sr.name); });
         marks.forEach(function (mk) { if (mk.year === years[i]) elx.appendChild(h('div', 'x', mk.word.charAt(0).toUpperCase() + mk.word.slice(1) + ': ' + mk.note)); });
       });
@@ -1008,7 +1024,7 @@ code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.85em}
   var lsTable = $('#ls-table');
   row(lsTable, ['Jaar'].concat(ids.map(function (id) { return { text: L.indicators[id].label_nl, n: 1 }; })), true);
   years.forEach(function (y, i) {
-    row(lsTable, [String(y)].concat(ids.map(function (id) { var v = M.values[id][i]; return { text: v === null ? '–' : nf0.format(v), n: 1 }; })));
+    row(lsTable, [yearLabel(y)].concat(ids.map(function (id) { var v = M.values[id][i]; return { text: v === null ? '–' : nf0.format(v), n: 1 }; })));
   });
 
   // =====================================================================
@@ -1176,7 +1192,7 @@ code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.85em}
   var src = $('#src-table');
   function status(text, on) { return h('span', 'status' + (on ? ' on' : ''), text); }
   row(src, ['Onderwerp', 'Bronhouder', 'Dataset', 'Gebruiksvoorwaarden', 'Periode', 'Opgehaald', 'Status'], true);
-  row(src, ['Veestapel en landbouwbedrijven', 'CBS', link(L.source.url, 'Landbouwtelling, StatLine ' + L.source.table_id), 'Hergebruik toegestaan met bronvermelding', years[0] + '–' + years[lastI] + ', peildatum 1 april', nlDate(L.source.fetched_on), status('In gebruik', true)]);
+  row(src, ['Veestapel en landbouwbedrijven', 'CBS', link(L.source.url, 'Landbouwtelling, StatLine ' + L.source.table_id), 'Hergebruik toegestaan met bronvermelding', years[0] + '–' + years[lastI] + ', peildatum 1 april' + (PROV.length ? '; ' + PROV.join(', ') + ' voorlopig' : ''), nlDate(L.source.fetched_on), status('In gebruik', true)]);
   row(src, ['Stikstofdepositie', 'RIVM', link(dep.source.url, 'GDN-depositiekaarten, 1×1 km, release ' + dep.source.release), 'Geen licentie vermeld bij de download', String(dep.source.year), nlDate(dep.source.fetched_on), status('In gebruik', true)]);
   row(src, ['Grenzen Natura 2000', 'RVO, via PDOK', link('https://www.pdok.nl/', 'Natura 2000 (WFS)'), 'CC0', 'Actueel', nlDate(D.natura2000.source.fetched_on), status('In gebruik', true)]);
   row(src, ['Gemeentegrens', 'Kadaster, via PDOK', link('https://www.pdok.nl/', 'Bestuurlijke Gebieden (WFS)'), 'CC BY 4.0', 'Actueel', nlDate(D.boundary.source.fetched_on), status('In gebruik', true)]);

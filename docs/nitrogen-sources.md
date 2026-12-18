@@ -48,7 +48,7 @@ whether the KDW is the right yardstick.
 
 | Onderwerp | Bron | Dataset | Gebied | Periode | Formaat | Gebruik | Status |
 |---|---|---|---|---|---|---|---|
-| Landbouw (dieren, bedrijven) | CBS | StatLine `80781ned` | Nijkerk (`GM0267`), Gelderland (`PV25`) | 2000–2025 | OData / JSON | Bronanalyse, trend | Verified |
+| Landbouw (dieren, bedrijven) | CBS | StatLine `80781ned` | Nijkerk (`GM0267`), Gelderland (`PV25`) | 2000–2026 (2026 provisional) | OData / JSON | Bronanalyse, trend | Verified |
 | NH₃ emissie | Emissieregistratie (RIVM e.a.) | ER Reeks 1990-2024 Definitief | Nijkerk (`0267`), per sector | 2000–2024 (agriculture missing before 2000) | XLSX (manual export) | Emissie | Verified |
 | NOx emissie | Emissieregistratie (RIVM e.a.) | ER Reeks 1990-2024 Definitief | Nijkerk (`0267`), per sector | 1990–2024 | XLSX (manual export) | Emissie | Verified |
 | Depositie | RIVM | GDN `depo_NTOT`, `depo_NHx`, `depo_NOy` | National 1x1 km grid, clipped to Nijkerk + 15 km | 2025; prognosis 2030–2040 | Zip with ESRI ASCII grid, EPSG:28992 | Weergave | Verified |
@@ -68,7 +68,15 @@ The land-use row is not needed for v1.
   API: `https://opendata.cbs.nl/ODataApi/odata/80781ned`
 - **What it means:** yearly agricultural census (Landbouwtelling). Number of
   animals and number of farms per municipality. Reference date for animals is
-  1 April. Definitive 2025 figures were added on 30 March 2026.
+  1 April. Definitive 2025 figures were added on 30 March 2026; provisional
+  2026 figures on 23 November 2026 (fetched 2026-12-18). Provisional figures
+  are rounded (to tens for animals) and are replaced by definitive ones in
+  March of the next year. The fetch script reads which years are provisional
+  from the `Status` of the `Perioden` dimension (`provisional_years` in
+  `livestock_trend.json`); the page draws those years dashed and labels them
+  "voorlopig". The 23 November edition left the figures for 2000–2025
+  unchanged for Nijkerk and Gelderland. The table's own `Period` field still
+  says 2000–2025, so the source check saw only a new modification date.
 - **May calculate:** trend per animal type, share per animal type, comparison
   with the Gelderland total.
 - **May not calculate:** where animals physically are. Farms are assigned to
