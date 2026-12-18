@@ -401,6 +401,31 @@ The land-use row is not needed for v1.
   and a second sources row (2026-12-18). No mean over the nine sites is shown:
   they were chosen to differ, so their mean is not a value for Nijkerk.
 
+### 8. Universiteit Utrecht: modelled livestock ammonia in Foodvalley (Raben et al. 2025)
+
+- **Where:** Raben, C.R., Erbrink, H.J., Lô, S.B., Hoek, G., Heederik, D.J.J.,
+  Dohmen, W. (2025), "Contributions of different livestock production animals
+  to dispersion-modelled ambient ammonia and particulate matter in a
+  livestock-dense area", Atmospheric Environment: X 27, 100345,
+  <https://doi.org/10.1016/j.aeaoa.2025.100345>. Sent by RIVM (S. Lô) in
+  November 2026. Funded in part by the Regio Deal Foodvalley, with gemeente
+  Nijkerk among the eight municipalities.
+- **What:** STACKS dispersion model (Netherlands New National Model), 100 m
+  grid, meteorology averaged over 2005–2014, emissions from livestock housing
+  only (RVO farm data). No manure spreading, no background from elsewhere.
+- **Figures used:** annual mean livestock NH₃, 6.4 µg/m³ for rural parts of the
+  study area and 3.2 µg/m³ for the part of Arkemheen inside the study area
+  (section 3). The paper gives no value for gemeente Nijkerk.
+- **Terms of use:** open access, CC BY 4.0 (stated on the article). The
+  underlying grid is not shared ("The authors do not have permission to share
+  data"). The PDF is not stored in this repository; the page links the DOI.
+- **May not:** compare the model figures one-to-one with the measured values
+  of section 7 (different sources covered, different years), present them as a
+  correction of the measurements, or show the paper's mitigation scenarios.
+- **On the page:** one note in the subsection "Negen meetpunten in en rond
+  Nijkerk", the citation under the section, and a row in the sources table
+  (2026-12-18).
+
 ## AERIUS definitions: verification
 
 Checked on 2026-10-06 in three steps: against RIVM and BIJ12 documents,
@@ -1625,3 +1650,4 @@ shows, and where that comes from:
 | AERIUS Monitor, Veluwe figure | Niet vermeld; overgenomen met bronvermelding | Licence of the catalogue record still to record |
 | Emissieregistratie | Overnemen toegestaan met bronvermelding | Terms in the export: "Data van de Emissieregistratie mag worden overgenomen, mits met bronvermelding" |
 | Lô et al. (2025) | CC BY 4.0 | Stated on the article; section 7 |
+| Raben et al. (2025) | CC BY 4.0 | Stated on the article; section 8 |
