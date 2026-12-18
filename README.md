@@ -31,7 +31,7 @@ limitations next to every figure. The page is in Dutch.
 
 | Layer | Source | What is shown |
 |---|---|---|
-| Livestock and farms | CBS Landbouwtelling (StatLine 80781ned) | Counts 2000–2025, indexed against Gelderland, with method breaks marked |
+| Livestock and farms | CBS Landbouwtelling (StatLine 80781ned) | Counts 2000–2026 (2026 provisional), indexed against Gelderland, with method breaks marked |
 | NH₃ and NOx emissions | Emissieregistratie, series 1990–2024 | Emissions in Nijkerk by sector |
 | Nitrogen deposition | RIVM GDN maps, 2025 | 1×1 km map (total N, NHx, NOy) and the area-weighted mean for Nijkerk |
 | Natura 2000 boundaries | RVO via PDOK | Areas in and around Nijkerk, distance and overlap |

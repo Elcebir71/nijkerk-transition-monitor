@@ -21,7 +21,7 @@ does not compare deposition with the KDW itself and gives no costs.
 
 | On the page | Source | Period | How obtained |
 |---|---|---|---|
-| Livestock and farms | CBS, Landbouwtelling, StatLine `80781ned`; Nijkerk and Gelderland | 2000-2025, reference date 1 April | `fetch_cbs_livestock.py` |
+| Livestock and farms | CBS, Landbouwtelling, StatLine `80781ned`; Nijkerk and Gelderland | 2000-2026 (2026 provisional), reference date 1 April | `fetch_cbs_livestock.py` |
 | NH3 and NOx emissions per sector | Emissieregistratie, "ER Reeks 1990-2024 Definitief", per municipality | 1990-2024 | Export made by hand, then `load_emissions.py` |
 | Deposition map | RIVM, GDN maps, 1 x 1 km: total N, NHx, NOy | 2025 | `fetch_rivm_deposition.py` |
 | Natura 2000 boundaries | RVO, through PDOK (CC0) | Current | `fetch_natura2000.py` |
