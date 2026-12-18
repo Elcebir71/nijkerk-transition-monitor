@@ -377,6 +377,19 @@ The land-use row is not needed for v1.
   request." Asked the corresponding author (s.b.lo@uu.nl) on 2026-10-10 for
   the Arkemheen site and sites in Nijkerk; asked
   info@metenluchtkwaliteitfoodvalley.nl on the same day.
+- **Per-site values received (2026-12-18):** S. Lô (RIVM) sent yearly means
+  for 9 sites in and near Nijkerk, for March 2022 – February 2023 and March
+  2023 – February 2024: NG7 (Natura 2000, Arkemheen) 8.9 / 7.0; rural sites
+  LC22 11.4 / 9.4, LC41 8.3 / 4.5, LC33 20.5 / 13.1, LC21 12.1 / 8.4,
+  LC7 13.1 / 10.4, LC1 15.3 / 13.1, LC47 13.4 / 12.0, LC38 11.5 / 11.2 µg/m³.
+  Permission: "You may show these values on your website with a citation to
+  our article." Caveat from the sender: concentration depends strongly on the
+  distance to nearby livestock farms; the sites were chosen to differ in
+  nearby livestock farming intensity. Locations: RIVM gave only an approximate
+  map (sites are at volunteers' homes). The page shows the site code, type and
+  a coarse area name (hamlet or direction from Nijkerk), never coordinates or
+  the map itself. The map image is not republished (its base map carries
+  OpenStreetMap and Esri credits).
 - **Terms of use:** open access, CC BY 4.0 (stated on the article). The page
   quotes the figures with the full citation.
 - **May calculate:** nothing; the figures are quoted as published.
@@ -384,6 +397,9 @@ The land-use row is not needed for v1.
   Nijkerk from the regional means; a comparison with norms or the KDW.
 - **On the page:** section "Gemeten ammoniak in de lucht, 2022–2024" and a row
   in the sources table, status "Overgenomen cijfer" (2026-10-10).
+  Subsection "Negen meetpunten in en rond Nijkerk" with the per-site table,
+  and a second sources row (2026-12-18). No mean over the nine sites is shown:
+  they were chosen to differ, so their mean is not a value for Nijkerk.
 
 ## AERIUS definitions: verification
 
